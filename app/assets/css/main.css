@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/*
+ * Дизайн-токены WorkFlow — из дизайн-системы Figma «Уровень 1».
+ * Шрифты: Montserrat (основной), Nunito Sans (публичная навигация).
+ */
+@theme {
+  --font-sans: "Montserrat", "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Поверхности */
+  --color-wf-bg: #17153a; /* фон канваса (основание градиента) */
+  --color-wf-surface: #23204d; /* карточки, инпуты, строки таблицы */
+  --color-wf-surface-2: #2f2a6a; /* шапка таблицы, hover-состояния */
+  --color-wf-border: #413e74; /* границы карточек и инпутов */
+  --color-wf-border-strong: #615b94; /* границы secondary-кнопок */
+  --color-wf-footer: #1b1a2e; /* подвал лендинга */
+
+  /* Текст */
+  --color-wf-text: #e8e7ec; /* основной текст */
+  --color-wf-text-muted: #b9b3d4; /* вторичный текст */
+  --color-wf-text-soft: #c8c3de; /* третий уровень текста */
+  --color-wf-text-disabled: #8e88a8; /* disabled-текст */
+
+  /* Акценты */
+  --color-wf-accent: #635bff; /* начало градиента (фокус-ринг) */
+  --color-wf-accent-2: #c548ab; /* конец градиента */
+  --color-wf-link: #79cee8; /* ссылки, инициалы аватара */
+
+  /* Аватар */
+  --color-wf-avatar: #302b69;
+
+  /* Статусы (Octagon / StatusBadge) */
+  --color-status-new: #353060;
+  --color-status-new-dot: #bbb6ff;
+  --color-status-assigned: #203f57;
+  --color-status-assigned-dot: #79cee8;
+  --color-status-work: #443955;
+  --color-status-work-dot: #ffd482;
+  --color-status-pending: #37324e;
+  --color-status-pending-dot: #c8c3de;
+  --color-status-done: #214544;
+  --color-status-done-dot: #80e1b3;
+  --color-status-closed: #37324e;
+  --color-status-closed-dot: #bfb9d6;
+
+  /* Приоритеты (Octagon / PriorityBadge) */
+  --color-priority-low: #b9b3d4;
+  --color-priority-normal: #bbb6ff;
+  --color-priority-high: #ffd482;
+  --color-priority-critical: #ff91ae;
+
+  /* Скелетоны */
+  --color-wf-skeleton: #2f2a6a;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    /* Канвас из Figma: radial-gradient(45.45% 41.67% at 54.55% 50%, #201D47, #17153A) */
+    background-color: var(--color-wf-bg);
+    background-image: radial-gradient(45.45% 41.67% at 54.55% 50%, #201d47 0%, #17153a 100%);
+    background-attachment: fixed;
+    color: var(--color-wf-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-wf-accent);
+    color: #fff;
+  }
+
+  /*
+   * Единый видимый фокус из дизайн-системы (1.11 · Focus):
+   * box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #635BFF
+   */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px #ffffff,
+      0 0 0 4px #635bff;
+  }
+
+  /* Кастомный скроллбар в стиле тёмной темы */
+  .nice-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-wf-border) transparent;
+  }
+  .nice-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .nice-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--color-wf-border);
+  }
+  .nice-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* Градиентная кнопка из дизайн-системы: linear-gradient(90deg, #635BFF, #C548AB) */
+  .wf-action-gradient {
+    background-image: linear-gradient(90deg, #635bff 0%, #c548ab 100%);
+  }
+
+  .wf-action-gradient:hover:not(:disabled) {
+    background-image: linear-gradient(90deg, #5249e8 0%, #b13a99 100%);
+  }
+
+  .wf-action-gradient:active:not(:disabled) {
+    background-image: linear-gradient(90deg, #463ed6 0%, #9c3189 100%);
+  }
+
+  /* Карточка приложения */
+  .wf-card {
+    background-color: var(--color-wf-surface);
+    border: 1px solid var(--color-wf-border);
+    border-radius: 4px;
+  }
+}

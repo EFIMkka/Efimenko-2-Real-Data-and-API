@@ -1,0 +1,20 @@
+{
+  "name": "efimenko-1-ui-components",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt build --preset github_pages",
+    "preview": "nuxt preview"
+  },
+  "dependencies": {
+    "lucide-vue-next": "^0.469.0",
+    "nuxt": "^4.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
