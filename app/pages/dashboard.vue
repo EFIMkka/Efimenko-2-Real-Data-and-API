@@ -3,26 +3,16 @@ import { RefreshCw } from 'lucide-vue-next'
 import AppButton from '~/components/ui/AppButton.vue'
 import StatCard from '~/components/dashboard/StatCard.vue'
 import RequestsList from '~/components/requests/RequestsList.vue'
-import { apiErrorMessage, emptyRequestList, transformListResponse } from '~/utils/api'
-import type { ApiRequestListResponseDTO } from '#shared/types/api'
-import type { RequestListResult } from '~/utils/types'
+import { apiErrorMessage } from '~/utils/api'
+import { useRequestList } from '~/composables/useRequests'
 
 /**
  * Обзор — по макету Figma 1.03 «Dashboard»: заголовок «Обзор», четыре
  * показателя и таблица «Последние заявки» с кнопкой «Все заявки».
- * Этап 2: показатели (stats) и последние заявки приходят с GET /api/requests.
+ * Данные и показатели рассчитываются из локального демо-хранилища.
  */
-const { data, status, error, refresh } = useAsyncData<ApiRequestListResponseDTO, unknown, RequestListResult>(
-  'requests:recent',
-  () => $fetch<ApiRequestListResponseDTO>('/api/requests', { params: { sort: 'newest', pageSize: 3 } }),
-  {
-    transform: transformListResponse,
-    default: () => emptyRequestList(),
-  },
-)
-
-const loading = computed(() => status.value === 'pending')
-const result = computed<RequestListResult>(() => data.value ?? emptyRequestList())
+const recentParams = computed(() => ({ sort: 'newest', page: 1, pageSize: 3 }))
+const { result, loading, error, refresh } = useRequestList(recentParams)
 const stats = computed(() => result.value.stats)
 const recent = computed(() => result.value.items)
 const errorMessage = computed(() => (error.value ? apiErrorMessage(error.value) : ''))

@@ -6,6 +6,13 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,11 +26,13 @@ jobs:
         with:
           node-version: "24"
 
-      - run: npm install
+      - run: npm ci
+
+      - run: npm run typecheck
 
       - run: npm run generate
         env:
-          NUXT_APP_BASE_URL: /Efimenko-1-UI-Components/
+          NUXT_APP_BASE_URL: /Efimenko-2-Real-Data-and-API/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

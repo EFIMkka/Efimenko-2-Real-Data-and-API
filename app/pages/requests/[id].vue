@@ -17,9 +17,7 @@ import { addComment, setAssignee, setStatus, useRequestDetail, useUsers } from '
 
 /**
  * Карточка заявки — по макету Figma 1.05.
- * Этап 2: данные приходят с GET /api/requests/:id через useFetch.
- * 404 — «заявка не найдена», 429/500 и сетевые ошибки — error-состояние
- * с понятным сообщением и повторным запросом.
+ * Данные загружаются из демо-хранилища. Несуществующий номер показывает 404.
  */
 const route = useRoute()
 const { user, displayName } = useAuth()
@@ -27,7 +25,7 @@ const { user, displayName } = useAuth()
 const requestId = String(route.params.id)
 const { request, loading, error, refresh } = useRequestDetail(requestId)
 
-/** Исполнители для селекта и модального окна: GET /api/users */
+/** Исполнители для селекта и модального окна */
 const { users } = useUsers()
 const executorOptions = computed(() => users.value.map((u) => ({ value: u.name, label: u.name })))
 

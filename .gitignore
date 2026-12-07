@@ -1,1 +1,5 @@
 build-logs
+node_modules
+.nuxt
+.output
+dist

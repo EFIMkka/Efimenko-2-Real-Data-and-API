@@ -1,3 +1,5 @@
+import { useAuth } from '~/composables/useAuth'
+
 /**
  * Глобальный маршрутный guard: без авторизации нельзя попасть
  * в защищённые разделы (dashboard, заявки, профиль) — редирект на /login.

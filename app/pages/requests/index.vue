@@ -13,9 +13,8 @@ import { useDebounce } from '~/composables/useDebounce'
 /**
  * Заявки — по макету Figma 1.04 «Все заявки».
  *
- * Этап 2: данные приходят с GET /api/requests через useFetch; состояние
- * поиска/фильтрации/сортировки/пагинации живёт в query-параметрах URL —
- * прямая ссылка с параметрами полностью восстанавливает страницу.
+ * Данные берутся из демо-хранилища; поиск/фильтрация/сортировка/пагинация
+ * выполняются на клиенте, а query-параметры URL сохраняют состояние страницы.
  * Поиск отправляется с debounce 400 мс (не на каждый символ).
  */
 
@@ -155,7 +154,7 @@ function cycleSimulate() {
   simulate.value = SIMULATE_ORDER[next % SIMULATE_ORDER.length] ?? 'off'
 }
 
-/* ---------- Данные: GET /api/requests (реактивные параметры) ---------- */
+/* ---------- Данные из демо-хранилища (реактивные параметры) ---------- */
 
 const listParams = computed(() => {
   const s = urlState.value
@@ -172,7 +171,7 @@ const listParams = computed(() => {
 
 const { result, loading, error, refresh } = useRequestList(listParams)
 
-/* Справочники для фильтров: GET /api/users, /api/customers, /api/categories */
+/* Справочники для фильтров */
 const { users } = useUsers()
 const { customers } = useCustomers()
 const { categories } = useCategories()
